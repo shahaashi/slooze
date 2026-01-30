@@ -1,0 +1,78 @@
+# Site profiles for the collector
+# Add your own categories and seed URLs per target site.
+
+sample:
+  name: "Sample Offline"
+  base_url: "file:///e:/slooze/data/html_samples/"
+  categories:
+    - "industrial-machinery"
+    - "electronics"
+  seed_urls:
+    - "file:///e:/slooze/data/html_samples/listing.html"
+  product_link_selectors:
+    - "a.product-link"
+  product_card_selector: ".product-card"
+  product_fields:
+    name: { selector: ".title", attr: "text" }
+    raw_price: { selector: ".price", attr: "text" }
+    supplier: { selector: ".supplier", attr: "text" }
+    location: { selector: ".location", attr: "text" }
+    image_url: { selector: "img", attr: "src" }
+    url: { selector: "a.product-link", attr: "href" }
+
+indiamart:
+  name: "IndiaMART"
+  base_url: "https://www.indiamart.com"
+  categories:
+    - "stationery"
+    - "sipper-cups"
+    - "makeup"
+  seed_urls:
+    # Search listing pages (easy to maintain). Replace with specific category pages if desired.
+    - "https://dir.indiamart.com/search.mp?ss=stationery"
+    - "https://dir.indiamart.com/search.mp?ss=sipper%20cups"
+    - "https://dir.indiamart.com/search.mp?ss=makeup"
+  product_link_selectors:
+    - "a[href*='/proddetail/']"
+    - "a[href*='-detail']"
+  pagination_selectors:
+    - "a[rel='next']"
+    - "a.next"
+    - "a[aria-label*='Next']"
+    - "a[href*='&page=']"
+  product_card_selector: ".prd-item"
+  product_fields:
+    name: { selector: ".productname", attr: "text" }
+    raw_price: { selector: ".prc", attr: "text" }
+    supplier: { selector: ".company-name", attr: "text" }
+    location: { selector: ".city", attr: "text" }
+    image_url: { selector: "img", attr: "src" }
+    url: { selector: "a", attr: "href" }
+
+alibaba:
+  name: "Alibaba"
+  base_url: "https://www.alibaba.com"
+  categories:
+    - "stationery"
+    - "sipper-cups"
+    - "makeup"
+  seed_urls:
+    # Replace with specific category search/listing pages
+    - "https://www.alibaba.com/trade/search?fsb=y&IndexArea=product_en&SearchText=stationery"
+    - "https://www.alibaba.com/trade/search?fsb=y&IndexArea=product_en&SearchText=sipper%20cups"
+    - "https://www.alibaba.com/trade/search?fsb=y&IndexArea=product_en&SearchText=makeup"
+  product_link_selectors:
+    - "a[href*='product-detail']"
+  pagination_selectors:
+    - "a[rel='next']"
+    - "a.next"
+    - "a[aria-label*='Next']"
+    - "a[href*='page=']"
+  product_card_selector: ".product-card"
+  product_fields:
+    name: { selector: ".title", attr: "text" }
+    raw_price: { selector: ".price", attr: "text" }
+    supplier: { selector: ".supplier", attr: "text" }
+    location: { selector: ".location", attr: "text" }
+    image_url: { selector: "img", attr: "src" }
+    url: { selector: "a", attr: "href" }
