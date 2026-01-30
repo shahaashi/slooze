@@ -4,6 +4,29 @@ This project provides a small, modular pipeline to collect product data from B2B
 
 Important: Always review and comply with each site's Terms of Service and robots.txt before crawling. Use low rates and reasonable page limits.
 
+## How the Process Works (End-to-End)
+
+1. **Collector (crawler/scraper)**  
+   Uses `config/sites.yaml` to know which site and categories to crawl, then fetches listing pages, follows product and pagination links, and extracts structured fields.  
+   Output: `data/output/*.jsonl` (one JSON record per line).
+
+2. **ETL (cleaning & normalization)**  
+   Reads JSONL, deduplicates, normalizes text, and parses prices into structured numeric fields.  
+   Output: `data/output/products.csv`.
+
+3. **EDA (analysis & visualization)**  
+   Generates summary statistics and charts.  
+   Outputs:  
+   - `data/output/eda_summary.json`  
+   - `data/output/eda_report.md`  
+   - `data/output/figures/*.png`
+
+## Accuracy & Reproducibility Notes
+
+- **Consistency**: Run with the same seed URLs, max pages, and delays for reproducible results.  
+- **Respectful crawling**: Default throttling reduces blocks and preserves data integrity.  
+- **Site differences**: IndiaMART is supported via Next.js JSON parsing. Alibaba may return a CAPTCHA, so results can be empty without a browser-based fallback.
+
 ## Features
 - Config-driven crawling (YAML site profiles)
 - Respectful crawling: robots.txt support, crawl-delay, random throttling
